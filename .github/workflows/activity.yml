@@ -1,0 +1,32 @@
+name: Refresh activity chart
+on:
+  schedule:
+    - cron: '37 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'W5U7/W5U7' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install GIF renderer
+        run: npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund sharp@0.35.6
+      - name: Read public contributions
+        run: node scripts/activity.mjs
+      - name: Commit only the refreshed charts
+        run: |
+          git add -- assets/activity.gif assets/activity-mobile.gif
+          if git diff --cached --quiet -- assets/activity.gif assets/activity-mobile.gif; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update public activity chart" -- assets/activity.gif assets/activity-mobile.gif
+          git push origin HEAD:"$GITHUB_REF"
