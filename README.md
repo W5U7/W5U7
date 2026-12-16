@@ -1,11 +1,13 @@
 ![W5U7 · A pixel cat coding above the neon skyline](./assets/skyline.svg)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/intro-mobile-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/intro-still.svg">
-  <source media="(max-width: 600px)" srcset="./assets/intro-mobile.svg">
-  <img src="./assets/intro.svg" alt="I build AI agents. One of them has whiskers.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/intro-mobile-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/intro-still.svg">
+    <source media="(max-width: 600px)" srcset="./assets/intro-mobile.svg">
+    <img src="./assets/intro.svg" alt="I build AI agents. One of them has whiskers.">
+  </picture>
+</p>
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
